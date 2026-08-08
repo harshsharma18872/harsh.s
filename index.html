@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare - Smart Healthcare Assistant</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+    <div class="logo">
+        <span>🩺</span> MediCare
+    </div>
+
+    <nav id="navMenu">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#appointments">Appointments</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-buttons">
+        <button class="theme-btn" onclick="toggleDarkMode()">🌙</button>
+        <button class="login-btn" onclick="openLogin()">Login</button>
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    </div>
+</header>
+
+
+<!-- ================= HOME ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="hero-badge">✨ Smart Healthcare Assistant</span>
+
+        <h1>
+            Your Health.
+            <span>Our Priority.</span>
+        </h1>
+
+        <p>
+            Manage your health, book appointments, check symptoms,
+            track medicines and connect with healthcare professionals
+            from one simple platform.
+        </p>
+
+        <div class="hero-buttons">
+            <button class="primary-btn" onclick="openSignup()">
+                Get Started →
+            </button>
+
+            <button class="secondary-btn" onclick="scrollToSection('features')">
+                Explore Features
+            </button>
+        </div>
+
+        <div class="hero-stats">
+            <div>
+                <strong>500+</strong>
+                <span>Patients</span>
+            </div>
+
+            <div>
+                <strong>50+</strong>
+                <span>Doctors</span>
+            </div>
+
+            <div>
+                <strong>24/7</strong>
+                <span>Support</span>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="hero-card">
+
+        <div class="doctor-image">
+            👩‍⚕️
+        </div>
+
+        <div class="floating-card card-one">
+            ❤️
+            <div>
+                <strong>Heart Rate</strong>
+                <small>78 BPM</small>
+            </div>
+        </div>
+
+        <div class="floating-card card-two">
+            📅
+            <div>
+                <strong>Appointment</strong>
+                <small>Today, 10:30 AM</small>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+
+<section class="section" id="features">
+
+    <div class="section-heading">
+        <span>OUR SERVICES</span>
+        <h2>Everything You Need For Better Health</h2>
+        <p>
+            Powerful healthcare tools designed to make managing your
+            health simple and convenient.
+        </p>
+    </div>
+
+
+    <div class="features-grid">
+
+        <div class="feature-card" onclick="showPage('dashboard')">
+            <div class="feature-icon blue">👤</div>
+            <h3>Patient Dashboard</h3>
+            <p>View your health information, appointments and medicines.</p>
+        </div>
+
+        <div class="feature-card" onclick="showPage('doctor')">
+            <div class="feature-icon green">👨‍⚕️</div>
+            <h3>Doctor Dashboard</h3>
+            <p>Manage patients and upcoming appointments.</p>
+        </div>
+
+        <div class="feature-card" onclick="showPage('appointments')">
+            <div class="feature-icon purple">📅</div>
+            <h3>Appointments</h3>
+            <p>Book appointments with healthcare professionals.</p>
+        </div>
+
+        <div class="feature-card" onclick="openSymptomChecker()">
+            <div class="feature-icon orange">🩺</div>
+            <h3>Symptom Checker</h3>
+            <p>Enter symptoms and get general health information.</p>
+        </div>
+
+        <div class="feature-card" onclick="openMedicine()">
+            <div class="feature-icon pink">💊</div>
+            <h3>Medicine Reminder</h3>
+            <p>Keep track of your daily medicines and reminders.</p>
+        </div>
+
+        <div class="feature-card" onclick="openHealth()">
+            <div class="feature-icon teal">📊</div>
+            <h3>Health Dashboard</h3>
+            <p>Calculate BMI and monitor basic health metrics.</p>
+        </div>
+
+        <div class="feature-card" onclick="openChatbot()">
+            <div class="feature-icon violet">🤖</div>
+            <h3>Healthcare Chatbot</h3>
+            <p>Chat with our demo healthcare assistant.</p>
+        </div>
+
+        <div class="feature-card" onclick="openRecords()">
+            <div class="feature-icon red">📋</div>
+            <h3>Health Records</h3>
+            <p>Keep your health records organized in one place.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= DASHBOARD ================= -->
+
+<section class="section dashboard-section" id="dashboard">
+
+    <div class="section-heading">
+        <span>PATIENT DASHBOARD</span>
+        <h2>Good Morning, Patient 👋</h2>
+        <p>Your health overview at a glance.</p>
+    </div>
+
+
+    <div class="dashboard-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon">❤️</div>
+            <div>
+                <small>Heart Rate</small>
+                <h3>78 <span>BPM</span></h3>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">⚖️</div>
+            <div>
+                <small>BMI</small>
+                <h3 id="dashboardBMI">22.9</h3>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">👣</div>
+            <div>
+                <small>Today's Steps</small>
+                <h3>6,842</h3>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">💧</div>
+            <div>
+                <small>Water</small>
+                <h3>6 / 8</h3>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="dashboard-panels">
+
+        <div class="panel">
+            <div class="panel-title">
+                <h3>Upcoming Appointment</h3>
+                <span>View All</span>
+            </div>
+
+            <div class="appointment-preview">
+                <div class="doctor-avatar">👨‍⚕️</div>
+
+                <div>
+                    <h4>Dr. Raj Sharma</h4>
+                    <p>Cardiologist</p>
+                    <strong>📅 Tomorrow • 10:30 AM</strong>
+                </div>
+
+                <button onclick="alert('Appointment details opened!')">
+                    View
+                </button>
+            </div>
+        </div>
+
+
+        <div class="panel">
+
+            <div class="panel-title">
+                <h3>Today's Medicines</h3>
+                <span>View All</span>
+            </div>
+
+            <div class="medicine-row">
+                <span>💊 Vitamin D</span>
+                <strong>09:00 AM</strong>
+                <button onclick="markMedicine(this)">Take</button>
+            </div>
+
+            <div class="medicine-row">
+                <span>💊 Paracetamol</span>
+                <strong>01:00 PM</strong>
+                <button onclick="markMedicine(this)">Take</button>
+            </div>
+
+            <div class="medicine-row">
+                <span>💊 Medicine X</span>
+                <strong>08:00 PM</strong>
+                <button onclick="markMedicine(this)">Take</button>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= APPOINTMENT ================= -->
+
+<section class="section appointment-section" id="appointments">
+
+    <div class="section-heading">
+        <span>BOOK APPOINTMENT</span>
+        <h2>Meet Our Healthcare Professionals</h2>
+        <p>Choose a doctor and schedule your appointment.</p>
+    </div>
+
+
+    <div class="appointment-container">
+
+        <form id="appointmentForm">
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label>Doctor</label>
+
+                    <select id="doctor">
+                        <option>Dr. Raj Sharma - Cardiology</option>
+                        <option>Dr. Priya Mehta - Dermatology</option>
+                        <option>Dr. Amit Singh - Neurology</option>
+                        <option>Dr. Neha Gupta - General Physician</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="appointmentDate" required>
+                </div>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label>Time</label>
+
+                    <select id="appointmentTime">
+                        <option>09:00 AM</option>
+                        <option>10:30 AM</option>
+                        <option>12:00 PM</option>
+                        <option>02:00 PM</option>
+                        <option>04:30 PM</option>
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+                    <label>Reason</label>
+                    <input
+                        type="text"
+                        id="appointmentReason"
+                        placeholder="Reason for appointment"
+                        required
+                    >
+                </div>
+
+            </div>
+
+
+            <button class="primary-btn" type="submit">
+                📅 Book Appointment
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- ================= HEALTH ================= -->
+
+<section class="section health-section" id="health">
+
+    <div class="section-heading">
+        <span>HEALTH TRACKER</span>
+        <h2>Check Your BMI</h2>
+        <p>Enter your height and weight to calculate your BMI.</p>
+    </div>
+
+
+    <div class="health-container">
+
+        <div class="bmi-form">
+
+            <div class="form-group">
+                <label>Height (cm)</label>
+                <input type="number" id="height" placeholder="Example: 175">
+            </div>
+
+            <div class="form-group">
+                <label>Weight (kg)</label>
+                <input type="number" id="weight" placeholder="Example: 70">
+            </div>
+
+            <button class="primary-btn" onclick="calculateBMI()">
+                Calculate BMI
+            </button>
+
+        </div>
+
+
+        <div class="bmi-result">
+
+            <span>Your BMI</span>
+
+            <h2 id="bmiValue">--</h2>
+
+            <strong id="bmiStatus">
+                Enter your details
+            </strong>
+
+            <div class="bmi-scale">
+                <span>Underweight</span>
+                <span>Normal</span>
+                <span>Overweight</span>
+                <span>Obese</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SYMPTOM CHECKER ================= -->
+
+<section class="section symptom-section" id="symptoms">
+
+    <div class="section-heading">
+        <span>SYMPTOM CHECKER</span>
+        <h2>How Are You Feeling?</h2>
+        <p>Select your symptoms to receive general health information.</p>
+    </div>
+
+
+    <div class="symptom-container">
+
+        <div class="symptoms">
+
+            <label>
+                <input type="checkbox" value="fever">
+                🌡️ Fever
+            </label>
+
+            <label>
+                <input type="checkbox" value="headache">
+                🤕 Headache
+            </label>
+
+            <label>
+                <input type="checkbox" value="cough">
+                😷 Cough
+            </label>
+
+            <label>
+                <input type="checkbox" value="cold">
+                🤧 Cold
+            </label>
+
+            <label>
+                <input type="checkbox" value="fatigue">
+                😴 Fatigue
+            </label>
+
+            <label>
+                <input type="checkbox" value="stomach">
+                🤢 Stomach discomfort
+            </label>
+
+        </div>
+
+
+        <button class="primary-btn" onclick="checkSymptoms()">
+            🩺 Check Symptoms
+        </button>
+
+
+        <div id="symptomResult" class="result-box">
+            Select your symptoms.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= DOCTOR DASHBOARD ================= -->
+
+<section class="section doctor-section" id="doctor">
+
+    <div class="section-heading">
+        <span>DOCTOR DASHBOARD</span>
+        <h2>Welcome, Dr. Sharma 👨‍⚕️</h2>
+        <p>Manage your patients and appointments.</p>
+    </div>
+
+
+    <div class="doctor-stats">
+
+        <div class="doctor-stat">
+            <span>👥</span>
+            <div>
+                <small>Total Patients</small>
+                <h2>128</h2>
+            </div>
+        </div>
+
+        <div class="doctor-stat">
+            <span>📅</span>
+            <div>
+                <small>Today's Appointments</small>
+                <h2>12</h2>
+            </div>
+        </div>
+
+        <div class="doctor-stat">
+            <span>⏳</span>
+            <div>
+                <small>Pending</small>
+                <h2>4</h2>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="table-container">
+
+        <h3>Today's Appointments</h3>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Time</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Rahul Kumar</td>
+                    <td>10:00 AM</td>
+                    <td>Consultation</td>
+                    <td><span class="status confirmed">Confirmed</span></td>
+                </tr>
+
+                <tr>
+                    <td>Amisha Sharma</td>
+                    <td>11:30 AM</td>
+                    <td>Follow-up</td>
+                    <td><span class="status pending">Pending</span></td>
+                </tr>
+
+                <tr>
+                    <td>Priya Singh</td>
+                    <td>01:00 PM</td>
+                    <td>Consultation</td>
+                    <td><span class="status confirmed">Confirmed</span></td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- ================= RECORDS ================= -->
+
+<section class="section records-section" id="records">
+
+    <div class="section-heading">
+        <span>HEALTH RECORDS</span>
+        <h2>Your Medical Records</h2>
+        <p>Keep important health information organized.</p>
+    </div>
+
+
+    <div class="records-grid">
+
+        <div class="record-card">
+            <div class="record-icon">🧪</div>
+            <div>
+                <h3>Blood Test</h3>
+                <p>05 August 2026</p>
+            </div>
+            <button onclick="viewRecord('Blood Test')">View</button>
+        </div>
+
+        <div class="record-card">
+            <div class="record-icon">💊</div>
+            <div>
+                <h3>Prescription</h3>
+                <p>01 August 2026</p>
+            </div>
+            <button onclick="viewRecord('Prescription')">View</button>
+        </div>
+
+        <div class="record-card">
+            <div class="record-icon">🩻</div>
+            <div>
+                <h3>X-Ray Report</h3>
+                <p>28 July 2026</p>
+            </div>
+            <button onclick="viewRecord('X-Ray Report')">View</button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer id="contact">
+
+    <div class="footer-content">
+
+        <div>
+            <div class="logo">
+                🩺 MediCare
+            </div>
+
+            <p>
+                Smart healthcare management made simple.
+            </p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#dashboard">Dashboard</a>
+        </div>
+
+        <div>
+            <h3>Services</h3>
+            <a href="#appointments">Appointments</a>
+            <a href="#health">Health Tracker</a>
+            <a href="#records">Health Records</a>
+        </div>
+
+        <div>
+            <h3>Contact</h3>
+            <p>📧 support@medicare.com</p>
+            <p>📞 +91 98765 43210</p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 MediCare. Demo healthcare website.
+    </div>
+
+</footer>
+
+
+<!-- ================= LOGIN MODAL ================= -->
+
+<div class="modal" id="loginModal">
+
+    <div class="modal-content">
+
+        <button class="close-btn" onclick="closeModal()">×</button>
+
+        <div class="modal-icon">🩺</div>
+
+        <h2>Welcome Back 👋</h2>
+        <p>Login to your healthcare account.</p>
+
+        <form onsubmit="loginUser(event)">
+
+            <div class="form-group">
+                <label>Email</label>
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Enter your email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter password"
+                    required
+                >
+            </div>
+
+            <button class="primary-btn full-btn">
+                Login
+            </button>
+
+        </form>
+
+        <p class="switch-text">
+            Don't have an account?
+            <button onclick="openSignup()">Sign Up</button>
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ================= SIGNUP MODAL ================= -->
+
+<div class="modal" id="signupModal">
+
+    <div class="modal-content">
+
+        <button class="close-btn" onclick="closeModal()">×</button>
+
+        <div class="modal-icon">👤</div>
+
+        <h2>Create Account</h2>
+        <p>Join MediCare today.</p>
+
+        <form onsubmit="signupUser(event)">
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input
+                    type="text"
+                    id="signupName"
+                    placeholder="Enter your name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input
+                    type="email"
+                    id="signupEmail"
+                    placeholder="Enter your email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+
+                <label>Account Type</label>
+
+                <select id="accountType">
+                    <option>Patient</option>
+                    <option>Doctor</option>
+                </select>
+
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input
+                    type="password"
+                    id="signupPassword"
+                    placeholder="Create password"
+                    required
+                >
+            </div>
+
+            <button class="primary-btn full-btn">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="switch-text">
+            Already have an account?
+            <button onclick="openLogin()">Login</button>
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ================= CHATBOT ================= -->
+
+<button class="chat-button" onclick="openChatbot()">
+    🤖
+</button>
+
+
+<div class="chatbot" id="chatbot">
+
+    <div class="chat-header">
+        <div>
+            <strong>🤖 MediBot</strong>
+            <small>Healthcare Assistant</small>
+        </div>
+
+        <button onclick="closeChatbot()">×</button>
+    </div>
+
+
+    <div class="chat-messages" id="chatMessages">
+
+        <div class="bot-message">
+            Hello! 👋 I'm MediBot. How can I help you today?
+        </div>
+
+    </div>
+
+
+    <div class="chat-input">
+
+        <input
+            type="text"
+            id="chatInput"
+            placeholder="Type your message..."
+            onkeypress="handleChatKey(event)"
+        >
+
+        <button onclick="sendMessage()">➤</button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= MEDICINE MODAL ================= -->
+
+<div class="modal" id="medicineModal">
+
+    <div class="modal-content">
+
+        <button class="close-btn" onclick="closeModal()">×</button>
+
+        <div class="modal-icon">💊</div>
+
+        <h2>Medicine Reminder</h2>
+
+        <form onsubmit="addMedicine(event)">
+
+            <div class="form-group">
+                <label>Medicine Name</label>
+                <input
+                    type="text"
+                    id="medicineName"
+                    placeholder="Example: Vitamin D"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Time</label>
+                <input type="time" id="medicineTime" required>
+            </div>
+
+            <button class="primary-btn full-btn">
+                Add Reminder
+            </button>
+
+        </form>
+
+        <div id="medicineList"></div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= SCRIPT ================= -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
